@@ -8,6 +8,12 @@ It is able to compute shortest paths on a given graph structure. It offers:
 * `1-*` - one source to all reachable nodes
 * `n-*` - many sources to all reachable nodes
 
+And the reverse directions by offerring an implicit `Graph#reverse()`:
+
+* `1-n` - many sources to many destinations
+* `* - 1` - all from destination reachable nodes to destination
+* `* - n` - all from any destination reachable nodes to any destination
+
 By utilizing efficient and well known algorithms, such as:
 
 * Dijkstra
