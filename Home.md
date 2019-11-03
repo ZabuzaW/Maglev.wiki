@@ -222,4 +222,4 @@ The **default configuration** of the builder is:
 * 20 landmarks
 * `RandomLandmarkProvider`
 
-The method `resetDefault()` can be used to restore the default settings. Likewise `resetOrdinaryDijkstra() can be used to get a configuration that just uses the ordinary Dijkstra algorithm without any modules.
+The method `resetDefault()` can be used to restore the default settings. Likewise `resetOrdinaryDijkstra()` can be used to get a configuration that just uses the ordinary Dijkstra algorithm without any modules.
