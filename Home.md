@@ -11,8 +11,8 @@ It is able to compute shortest paths on a given graph structure. It offers:
 And the reverse directions by offerring an implicit `Graph#reverse()`:
 
 * `1-n` - one source to the closest destination
-* `* - 1` - all from destination reachable nodes to destination
-* `* - n` - all from any destination reachable nodes to the closest destination
+* `*-1` - all from destination reachable nodes to destination
+* `*-n` - all from any destination reachable nodes to the closest destination
 
 By utilizing efficient and well known algorithms, such as:
 
