@@ -86,7 +86,7 @@ System.out.println(path);
 
 ***
 
-The third example shows how to compute all reachable shortest paths costs, starting from node `1`, but aborting as soon as node `4` has been settled:
+The third example shows how to compute all reachable shortest path costs, starting from node `1`, but aborting as soon as node `4` has been settled:
 
 ```java
 var algo = new ShortestPathComputationBuilder<>(graph)
