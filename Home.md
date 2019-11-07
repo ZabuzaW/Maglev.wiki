@@ -32,6 +32,8 @@ The main interface of the algorithms provide the following methods:
 * `Optional<Double> shortestPathCost(N source, N destination)`
 * `Map<N, ? extends HasPathCost> shortestPathCostsReachable(Collection<? extends N> sources)`
 * `Map<N, ? extends HasPathCost> shortestPathCostsReachable(N source)`
+* `PathTree<N, E> shortestPathReachable(Collection<? extends N> sources)`
+* `PathTree<N, E> shortestPathReachable(N source)`
 
 # Requirements
 
@@ -96,7 +98,7 @@ The third example shows how to compute all reachable shortest path costs, starti
 
 ```java
 var algo = new ShortestPathComputationBuilder<>(graph)
-    .addModuleAbortIf(dist -> dist.getNode().equals(4))
+    .addModuleAbortAfterIf(dist -> dist.getNode().equals(4))
     .build();
 var nodeToCost = algo.shortestPathCostsReachable(1);
 
@@ -189,7 +191,8 @@ Graphs are defined on a generic node type `N`, no restrictions, and an `Edge<N>`
 
 The algorithm builder `ShortestPathComputationBuilder` offers highly customizable algorithms based on _Dijkstra_, called _Module-Dijkstra_. That is a regular Dijkstra algorithm which can be extended using extension modules that modify its behavior. Offered modules are:
 
-* `AbortIfModule` - Aborts further computation as soon as a node that matches a given predicate has been settled
+* `AbortBeforeIfModule` - Aborts further computation as soon as a node that matches a given predicate would be settled
+* `AbortAfterIfModule` - Aborts further computation as soon as a node that matches a given predicate has been settled
 * `AbortAfterRangeModule` - Only explores shortest paths up to the given range
 * `IgnoreEdgeIfModule` - Ignores exploring edges that match the given predicate
 * `AStarModule` - Optimization of the algorithm by utilizing a given heuristic metric
